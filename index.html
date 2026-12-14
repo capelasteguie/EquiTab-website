@@ -59,6 +59,21 @@ nav .r{margin-left:auto}
 .st-row:last-child{border-bottom:0}.st-row span{color:var(--mute);font-size:13px}.st-row .n{font-variant-numeric:tabular-nums;text-align:right;min-width:80px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(200,243,108,.14);color:var(--lime)}
 .chip.m{background:rgba(127,224,180,.12);color:var(--mint)}
+.fl-steps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:f}
+.fl-steps li{font-size:12px;font-weight:600;color:var(--mute);padding-top:10px;border-top:3px solid rgba(255,255,255,.12);transition:color .4s,border-color .4s}
+.fl-steps li::before{content:attr(data-n) "  ";opacity:.7}
+#flow[data-s="1"] li[data-n="1"],#flow[data-s="2"] li:nth-child(-n+2),#flow[data-s="3"] li:nth-child(-n+3),#flow[data-s="4"] li{color:var(--lime);border-color:var(--lime)}
+.fl-new{max-height:0;opacity:0;padding:0!important;overflow:hidden;border-bottom-width:0!important;transition:max-height .6s ease,opacity .5s,padding .6s,background .6s;border-radius:10px}
+#flow:not([data-s="0"]) .fl-new{max-height:90px;opacity:1;padding:12px 10px!important;margin:0 -10px;border-bottom-width:1px!important;background:rgba(200,243,108,.08)}
+.fl-split{opacity:0;transform:scale(.8);transition:opacity .4s,transform .4s}
+#flow[data-s="2"] .fl-split,#flow[data-s="3"] .fl-split,#flow[data-s="4"] .fl-split{opacity:1;transform:none}
+.fl-stamp{position:absolute;left:50%;top:clamp(100px,13vw,118px);white-space:nowrap;transform:translateX(-50%) rotate(-8deg) scale(1.6);opacity:0;border:2.5px solid var(--lime);color:var(--lime);font:800 clamp(13px,1.8vw,17px) "Inter Tight",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:8px 14px;border-radius:10px;background:rgba(8,35,26,.85);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+#flow[data-s="3"] .fl-stamp,#flow[data-s="4"] .fl-stamp{opacity:1;transform:translateX(-50%) rotate(-8deg) scale(1)}
+.fl-books{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:12px;background:rgba(200,243,108,.12);color:var(--lime);font-size:13.5px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.fl-books i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+#flow[data-s="4"] .fl-books{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){.fl-steps li{font-size:10.5px}.fl-stamp{left:38%;top:auto;bottom:150px}}
 .toast{position:absolute;right:-18px;top:-22px;transform:translateZ(60px);background:rgba(7,19,14,.9);border:1px solid rgba(200,243,108,.35);border-radius:14px;padding:10px 14px;font-size:13px;display:flex;gap:10px;align-items:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.6)}
 .toast i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
 @media(max-width:640px){.toast{right:8px}.st-row{grid-template-columns:1fr auto}.st-row .hide{display:none}}
@@ -219,13 +234,17 @@ footer .fl a:hover{color:#fff}
   <p class="lede">One system for your yard’s money. Every cost goes in once, then your owners are billed, you get paid, and your books are done.</p>
   <div class="ctas"><a class="btn lime" href="#demo">Book a demo</a><a class="btn" href="#what">See how it works</a></div>
   <div class="stage">
-   <div class="card3d" id="card"><div class="inner">
-    <div class="st-h"><div><small>Owner statement · December</small><b>Tom &amp; Sarah Fenwick</b><small>Pewter Comet · 60% share</small></div><div class="st-total"><small>Total due</small><div class="v">£1,848.24</div></div></div>
-    <div class="st-row"><div>Training fees<br><span>31 days × £75</span></div><span class="chip hide">Split 60%</span><div class="n">£1,395.00</div></div>
-    <div class="st-row"><div>Farrier, full set<br><span>4 Dec</span></div><span class="chip m hide">Split 60%</span><div class="n">£57.00</div></div>
-    <div class="st-row"><div>Lameness work-up<br><span>8 Dec · vet</span></div><span class="chip hide">Split 60%</span><div class="n">£158.40</div></div>
-    <div class="st-row"><div>VAT<br><span>20%</span></div><span class="hide"></span><div class="n">£237.84</div></div>
+   <div class="card3d" id="card"><div class="inner" id="flow" data-s="0">
+    <ol class="fl-steps" aria-hidden="true"><li data-n="1">Cost in</li><li data-n="2">Split</li><li data-n="3">Paid</li><li data-n="4">In your books</li></ol>
+    <div class="st-h"><div><small>Owner bill · December</small><b>Tom &amp; Sarah Fenwick</b><small>Pewter Comet · 60% share</small></div><div class="st-total"><small id="fl-lab">Total due</small><div class="v" id="fl-tot">£1,864.08</div></div></div>
+    <div class="st-row fl-new"><div>Farrier, full set<br><span>Snapped on the yard phone · 4 Dec</span></div><span class="chip fl-split hide">60% of £95</span><div class="n" id="fl-amt">£95.00</div></div>
+    <div class="st-row"><div>Training fees<br><span>31 days × £75</span></div><span class="chip hide">60%</span><div class="n">£1,395.00</div></div>
+    <div class="st-row"><div>Lameness work-up<br><span>8 Dec · vet</span></div><span class="chip hide">60%</span><div class="n">£158.40</div></div>
+    <div class="st-row"><div>VAT<br><span>20%</span></div><span class="hide"></span><div class="n" id="fl-vat">£310.68</div></div>
+    <div class="fl-stamp" aria-hidden="true">Paid by Direct Debit</div>
+    <div class="fl-books" aria-hidden="true"><i></i>In your books. Nothing to type.</div>
    </div></div>
+   <p class="sr">Example: a farrier cost is added, split 60% to this owner, paid by Direct Debit and recorded in the yard’s books automatically.</p>
   </div>
  </div>
 </header>
@@ -342,6 +361,13 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const f=$('f'),n=$('f-na
   .catch(()=>{s.innerHTML='Sorry, that didn’t send. Please email us at <a href="mailto:hello@equitab.co.uk">hello@equitab.co.uk</a>.'})
   .finally(()=>{b.disabled=false})});
 const card=$('card'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+(()=>{const f=$('flow');if(!f)return;const tot=$('fl-tot'),amt=$('fl-amt'),vat=$('fl-vat'),lab=$('fl-lab');
+const gbp=v=>'£'+v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const set=s=>{f.dataset.s=s;const split=s>=2;amt.textContent=gbp(split?57:95);const net=1553.40+(s>=1?(split?57:95):0);vat.textContent=gbp(net*.2);tot.textContent=gbp(net*1.2);lab.textContent=s>=3?'Paid':'Total due'};
+if(reduce){set(4);return}
+const seq=[[0,1400],[1,1900],[2,2100],[3,2000],[4,3200]];let i=0;
+const run=()=>{const [st,t]=seq[i];set(st);i=(i+1)%seq.length;setTimeout(run,t)};run()})();
 if(!reduce){addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`rotateX(${8-y*8}deg) rotateY(${x*10}deg)`;card.querySelector('.inner').style.setProperty('--sx',`${x*30}%`)},{passive:true});
  addEventListener('scroll',()=>{const p=Math.min(1,scrollY/500);card.style.transform=`rotateX(${14*(1-p)}deg)`},{passive:true})}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{threshold:.12});
