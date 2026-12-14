@@ -342,7 +342,7 @@ $('ownpts').innerHTML=[['Their bill, any time','The month so far, on any phone o
 $('swlist').innerHTML=['Costs split between owners automatically','Clear statements for every owner','Payments collected for you'].map(x=>`<li>${tick}<span>${x}</span></li>`).join('');
 $('sizes').innerHTML=[['Up to 20 horses','£350'],['21 to 50 horses','£500'],['50+ horses','£650']].map(z=>`<div><span>${z[0]}</span><b>${z[1]}</b></div>`).join('');
 $('bolist').innerHTML=['Everything in Software','Bookkeeping and VAT returns','Quarterly management accounts','We chase late payers'].map(x=>`<li>${tick}<span>${x}</span></li>`).join('');
-$('extras').innerHTML=[['VAT advice','Registrations, HMRC queries and one-offs'],['Payroll','Staff wages, run for you'],['Year-end accounts and corporation tax','Priced per yard'],['Ad hoc advisory services','Priced per job']].map(z=>`<div><b>${z[0]}</b><span>${z[1]}</span></div>`).join('');
+$('extras').innerHTML=[['Payroll','Staff wages, run for you'],['Year-end accounts and corporation tax returns','Priced per yard'],['Advice when you need it','Buying, selling, restructuring or a tax question. Priced per job']].map(z=>`<div><b>${z[0]}</b><span>${z[1]}</span></div>`).join('');
 $('f').addEventListener('submit',e=>{e.preventDefault();const f=$('f'),n=$('f-name').value.trim(),m=$('f-email').value.trim(),s=$('sent'),b=f.querySelector('button[type=submit]');s.style.display='block';
  if(!n||!m||!$('f-email').checkValidity()){s.textContent='Please add your name and a valid email address.';return}
  b.disabled=true;s.textContent='Sending…';
