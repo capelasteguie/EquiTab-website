@@ -61,7 +61,6 @@ nav .r{margin-left:auto}
 .chip.m{background:rgba(127,224,180,.12);color:var(--mint)}
 .fl-steps{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:f}
 .fl-steps li{font-size:12px;font-weight:600;color:var(--mute);padding-top:10px;border-top:3px solid rgba(255,255,255,.12);transition:color .4s,border-color .4s}
-.fl-steps li::before{content:attr(data-n) "  ";opacity:.7}
 #flow[data-s="1"] li[data-n="1"],#flow[data-s="2"] li:nth-child(-n+2),#flow[data-s="3"] li:nth-child(-n+3),#flow[data-s="4"] li{color:var(--lime);border-color:var(--lime)}
 .fl-new{max-height:0;opacity:0;padding:0!important;overflow:hidden;border-bottom-width:0!important;transition:max-height .6s ease,opacity .5s,padding .6s,background .6s;border-radius:10px}
 #flow:not([data-s="0"]) .fl-new{max-height:90px;opacity:1;padding:12px 10px!important;margin:0 -10px;border-bottom-width:1px!important;background:rgba(200,243,108,.08)}
@@ -206,7 +205,7 @@ footer .fl a:hover{color:#fff}
 @media(max-width:560px){#backoffice .bo-grid{grid-template-columns:1fr}}
 
 .step .who{margin-left:auto;order:2;font:600 11.5px Inter,sans-serif;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:#eef8dc;color:var(--g)}
-.step .num::after{order:1}
+.step .num::after{display:none}.step .num .who{margin-left:0}
 .bridge{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
 .bridge a{display:block;text-decoration:none;padding:22px 24px;position:relative;transition:transform .2s,border-color .2s}
 .bridge a:hover{transform:translateY(-2px);border-color:rgba(20,128,90,.4)}
@@ -253,14 +252,14 @@ footer .fl a:hover{color:#fff}
  <div class="in">
   <div class="sh center reveal" style="text-align:center"><span class="kick">How it works</span><h2>Entered once. <span class="prismtxt">Everything follows.</span></h2><p>A cost goes in once. From there it becomes your owners’ bills, their payments and your accounts, with nothing typed twice.</p></div>
   <div class="steps" id="chain"></div>
-  <div class="bridge reveal"><a href="#owners" class="glass"><span class="bt">Steps 2 and 3</span><b>What your owners see</b><span>A simple page for every owner: their bill, what it’s for, and an easy way to pay.</span><i aria-hidden="true">↓</i></a><a href="#backoffice" class="glass"><span class="bt">Step 4</span><b>What we do for you</b><span>Qualified accountants who know racing run your books, VAT, wages and tax.</span><i aria-hidden="true">↓</i></a></div>
+  <div class="bridge reveal"><a href="#owners" class="glass"><span class="bt">For your owners</span><b>What your owners see</b><span>A simple page for every owner: their bill, what it’s for, and an easy way to pay.</span><i aria-hidden="true">↓</i></a><a href="#backoffice" class="glass"><span class="bt">Our back office</span><b>What we do for you</b><span>Qualified accountants who know racing run your books, VAT, wages and tax.</span><i aria-hidden="true">↓</i></a></div>
  </div>
 </section>
 
 <section id="owners">
  <div class="in own">
   <div class="reveal">
-   <span class="kick"><span class="stepb">2–3</span>For your owners</span>
+   <span class="kick">For your owners</span>
    <div class="sh"><h2>Owners see exactly what they’re <span class="prismtxt">paying for.</span></h2><p>The bill you send is the page they see. Every owner gets their own simple, secure page, so there are fewer phone calls for you and bills get paid on time.</p></div>
    <ul id="ownpts"></ul>
   </div>
@@ -280,7 +279,7 @@ footer .fl a:hover{color:#fff}
 
 <section id="backoffice">
  <div class="in">
-  <div class="sh center reveal" style="text-align:center"><span class="kick"><span class="stepb">4</span>Your back office</span><h2>A finance team, <span class="prismtxt">without hiring one.</span></h2><p>Once owners have paid, the same numbers flow straight to our team. Qualified accountants who know racing look after your books, VAT, wages and tax. You do three small things. We do the rest.</p></div>
+  <div class="sh center reveal" style="text-align:center"><span class="kick">Your back office</span><h2>A finance team, <span class="prismtxt">without hiring one.</span></h2><p>Once owners have paid, the same numbers flow straight to our team. Qualified accountants who know racing look after your books, VAT, wages and tax. You do three small things. We do the rest.</p></div>
   <div class="bo reveal">
    <div class="bo-you"><h3>You</h3><ul id="bo-you"></ul><p class="bo-note">That’s it. No spreadsheets, no accounting words.</p></div>
    <div class="bo-we"><h3>We</h3><div class="bo-grid" id="bo-we"></div></div>
@@ -303,8 +302,8 @@ footer .fl a:hover{color:#fff}
  <div class="in">
   <div class="sh center reveal" style="text-align:center"><span class="kick">Plans</span><h2>Simple monthly plans.</h2><p>No set-up surprises. <span class="ph" style="margin-left:6px">Placeholder prices, not yet set</span></p></div>
   <div class="plans">
-   <div class="plan glass reveal"><h3>Software</h3><p>Steps 1 to 3: owner bills, the owner page and payments. For yards that run their own office.</p><div class="price">£2<small> per horse a month</small></div><p class="min">No minimum</p><ul id="swlist"></ul><p class="note">Can be added to owners’ bills as a small admin charge, if you choose.</p><a class="btn" href="#demo">Book a demo</a></div>
-   <div class="plan glass pick reveal"><div class="top"><h3>Back office</h3><span class="tag">Most yards</span></div><p>Step 4: our team runs your finances. Add the software at £2 per horse.</p><div class="price">from £50<small> a month</small></div><div class="sizes" id="sizes"></div><ul id="bolist"></ul><a class="btn lime" href="#demo">Book a demo</a></div>
+   <div class="plan glass reveal"><h3>Software</h3><p>Owner bills, the owner page and payments. For yards that run their own office.</p><div class="price">£2<small> per horse a month</small></div><p class="min">No minimum</p><ul id="swlist"></ul><p class="note">Can be added to owners’ bills as a small admin charge, if you choose.</p><a class="btn" href="#demo">Book a demo</a></div>
+   <div class="plan glass pick reveal"><div class="top"><h3>Back office</h3><span class="tag">Most yards</span></div><p>Our team runs your finances. Add the software at £2 per horse.</p><div class="price">from £50<small> a month</small></div><div class="sizes" id="sizes"></div><ul id="bolist"></ul><a class="btn lime" href="#demo">Book a demo</a></div>
    <div class="plan glass reveal"><h3>Extras</h3><p>Add what you need, when you need it.</p><div class="extras" id="extras"></div><a class="btn" href="#demo">Ask us</a></div>
   </div>
   <p class="fine">Placeholder prices, excluding VAT.</p>
@@ -344,7 +343,7 @@ const chain=[
  ['Owners get their bill','On the 1st, every owner gets a clear, itemised bill on their phone.',`<div class="mini"><div class="r"><span>Pewter Comet, 60%</span><b>£1,848.24</b></div><div class="r"><span>12 items · VAT shown</span><b class="ok">Sent</b></div></div>`,'Your owners'],
  ['Owners pay','By Direct Debit on the 5th. Anyone late is chased, politely.',`<div class="mini"><div class="r"><span>Owner payments</span><b class="ok">Paid</b></div><div class="r"><span>Reminder sent</span><b class="wait">Day 7</b></div></div>`,'Your owners'],
  ['We do your books','The same numbers become your bookkeeping, VAT, wages and monthly accounts.',`<div class="mini"><div class="t">${tick}<span>Books up to date</span></div><div class="t">${tick}<span>Wages paid</span></div><div class="t">${tick}<span>VAT filed</span></div></div>`,'Us']];
-$('chain').innerHTML=chain.map((c,i)=>`<div class="step glass reveal" style="transition-delay:${i*80}ms"><div class="num">0${i+1}<span class="who">${c[3]}</span></div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2]}</div>`).join('');
+$('chain').innerHTML=chain.map((c,i)=>`<div class="step glass reveal" style="transition-delay:${i*80}ms"><div class="num"><span class="who">${c[3]}</span></div><h3>${c[0]}</h3><p>${c[1]}</p>${c[2]}</div>`).join('');
 $('vals').innerHTML=[['We speak racing','Racing is all we do, so there’s nothing to explain.','<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>'],['We’re here all year','Monthly numbers and a real person to call.','<path d="M4 5h16v14H4zM4 9h16M8 3v4M16 3v4"/>'],['One fair price','A fixed monthly fee, agreed up front.','<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.6 0 1.3-1.3 2.2-3 2.2-1.4 0-2.6-.6-3.1-1.6M12 6.5v1.5M12 16v1.5"/>']].map(v=>`<div class="glass"><div class="ic">${I(v[2])}</div><div><b>${v[0]}</b><p>${v[1]}</p></div></div>`).join('');
 $('bo-you').innerHTML=[['Snap your receipts','Take a photo of any bill and pick the horse.'],['Check the month’s bills','A quick look on the 1st, then one tap to send.'],['Answer the odd question','We ask, you tap a reply. No phone tag.']].map((v,i)=>`<li><span class="n">${i+1}</span><div><b>${v[0]}</b><span>${v[1]}</span></div></li>`).join('');
 $('bo-we').innerHTML=[['Bookkeeping','Every cost recorded and matched to the bank.','<path d="M4 4h12l4 4v12H4zM8 12h8M8 16h5"/>'],['VAT returns','Prepared and filed with HMRC, on time.','<path d="M9 14l2 2 4-4M5 3h14v18H5z"/>'],['Payroll','Wages, payslips and pensions, every month.','<circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/>'],['Monthly accounts','Profit and cash for the yard, horse by horse.','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],['Year-end and tax','Annual accounts and company tax, done for you.','<path d="M4 5h16v14H4zM4 9h16M8 3v4M16 3v4"/>'],['Advice when you need it','A real person who understands racing.','<path d="M4 5h16v11H9l-5 4z"/>']].map(v=>`<div><span class="ic">${I(v[2])}</span><b>${v[0]}</b><p>${v[1]}</p></div>`).join('');
